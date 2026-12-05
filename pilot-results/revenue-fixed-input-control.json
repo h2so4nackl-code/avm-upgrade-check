@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "code_hash_blake3": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+      "entrypoint": "process_message",
+      "expected_output_sha256": "ea7618af96aceb0b1f8864ecc61a63a18bde0b8b1b21cce276c21e5ff02b1112",
+      "fuel_budget": 1031871955,
+      "input_bytes": 66039,
+      "input_sha256": "ff2eceb3a5f8315f5e06ba626f839ba9193bb36709ac69160588aec1449c3756",
+      "results_fuel_by_runtime": {
+        "0.6.7": 1472895,
+        "0.6.8": 1472895
+      },
+      "source_fixture_runtime": "0.6.7"
+    },
+    {
+      "code_hash_blake3": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+      "entrypoint": "process_message",
+      "expected_output_sha256": "5cace2d0628f6aae56ebec7f33bd3911d5f0c222596109a038dc6fe16a207781",
+      "fuel_budget": 1031871955,
+      "input_bytes": 66039,
+      "input_sha256": "0dd368dbfc2b4ebbc8edff3160015f6cab4810c4a4a2f7f9030e633c25988a01",
+      "results_fuel_by_runtime": {
+        "0.6.7": 1513890,
+        "0.6.8": 1513890
+      },
+      "source_fixture_runtime": "0.6.8"
+    }
+  ],
+  "finding": "On these two exact-input probes, FUEL differs by input vector, not runtime version. This does not cover every full-journey invocation.",
+  "project": "revenue",
+  "scope": "Local AVM stand check-contract-tests: exercise the exact same captured Audit guest input and expected output on both pinned bundles."
+}

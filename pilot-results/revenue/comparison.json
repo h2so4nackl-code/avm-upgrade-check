@@ -1,0 +1,2579 @@
+{
+  "accounting": {
+    "baseline": {
+      "paid": 10010,
+      "pending": 0,
+      "received": 10010
+    },
+    "candidate": {
+      "paid": 10010,
+      "pending": 0,
+      "received": 10010
+    }
+  },
+  "baseline_sdk": "0.6.7",
+  "baseline_status": "passed",
+  "candidate_sdk": "0.6.8",
+  "candidate_status": "passed",
+  "charges": {
+    "baseline": 4754199,
+    "calls": 49,
+    "candidate": 4754199,
+    "matched": 46,
+    "samples": [
+      {
+        "baseline": 337996,
+        "call": 1,
+        "candidate": 337996,
+        "delta": 0,
+        "method": "hub.audit.status"
+      },
+      {
+        "baseline": 11416,
+        "call": 2,
+        "candidate": 11416,
+        "delta": 0,
+        "method": "hub.receiver.status"
+      },
+      {
+        "baseline": 10284,
+        "call": 3,
+        "candidate": 10284,
+        "delta": 0,
+        "method": "hub.receiver.bind"
+      },
+      {
+        "baseline": 206798,
+        "call": 4,
+        "candidate": 206798,
+        "delta": 0,
+        "method": "hub.audit.bind"
+      },
+      {
+        "baseline": 11982,
+        "call": 5,
+        "candidate": 11982,
+        "delta": 0,
+        "method": "hub.receiver.status"
+      },
+      {
+        "baseline": 10284,
+        "call": 6,
+        "candidate": 10284,
+        "delta": 0,
+        "method": "hub.receiver.bind"
+      },
+      {
+        "baseline": 206798,
+        "call": 7,
+        "candidate": 206798,
+        "delta": 0,
+        "method": "hub.audit.bind"
+      },
+      {
+        "baseline": 12548,
+        "call": 8,
+        "candidate": 12548,
+        "delta": 0,
+        "method": "hub.receiver.status"
+      },
+      {
+        "baseline": 10284,
+        "call": 9,
+        "candidate": 10284,
+        "delta": 0,
+        "method": "hub.receiver.bind"
+      },
+      {
+        "baseline": 206798,
+        "call": 10,
+        "candidate": 206798,
+        "delta": 0,
+        "method": "hub.audit.bind"
+      },
+      {
+        "baseline": 112754,
+        "call": 14,
+        "candidate": 112754,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110134,
+        "call": 15,
+        "candidate": 110134,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 112005,
+        "call": 16,
+        "candidate": 112005,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 112005,
+        "call": 17,
+        "candidate": 112005,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110094,
+        "call": 18,
+        "candidate": 110094,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 14529,
+        "call": 19,
+        "candidate": 14529,
+        "delta": 0,
+        "method": "hub.receiver.reject"
+      },
+      {
+        "baseline": 112551,
+        "call": 20,
+        "candidate": 112551,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 10284,
+        "call": 21,
+        "candidate": 10284,
+        "delta": 0,
+        "method": "hub.receiver.reject"
+      },
+      {
+        "baseline": 110185,
+        "call": 22,
+        "candidate": 110185,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110094,
+        "call": 23,
+        "candidate": 110094,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110094,
+        "call": 24,
+        "candidate": 110094,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110640,
+        "call": 25,
+        "candidate": 110640,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 111444,
+        "call": 26,
+        "candidate": 111444,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110276,
+        "call": 27,
+        "candidate": 110276,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 111095,
+        "call": 28,
+        "candidate": 111095,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110094,
+        "call": 29,
+        "candidate": 110094,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110527,
+        "call": 30,
+        "candidate": 110527,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 113147,
+        "call": 31,
+        "candidate": 113147,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110134,
+        "call": 32,
+        "candidate": 110134,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110134,
+        "call": 33,
+        "candidate": 110134,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110134,
+        "call": 34,
+        "candidate": 110134,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 112824,
+        "call": 35,
+        "candidate": 112824,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 113933,
+        "call": 36,
+        "candidate": 113933,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110134,
+        "call": 37,
+        "candidate": 110134,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 33490,
+        "call": 38,
+        "candidate": 33490,
+        "delta": 0,
+        "method": "hub.receiver.duplicate_audit"
+      },
+      {
+        "baseline": 112915,
+        "call": 39,
+        "candidate": 112915,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110396,
+        "call": 40,
+        "candidate": 110396,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 115736,
+        "call": 41,
+        "candidate": 115736,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 110265,
+        "call": 42,
+        "candidate": 110265,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 11213,
+        "call": 43,
+        "candidate": 11213,
+        "delta": 0,
+        "method": "hub.receiver.status"
+      },
+      {
+        "baseline": 11213,
+        "call": 44,
+        "candidate": 11213,
+        "delta": 0,
+        "method": "hub.receiver.status"
+      },
+      {
+        "baseline": 11213,
+        "call": 45,
+        "candidate": 11213,
+        "delta": 0,
+        "method": "hub.receiver.status"
+      },
+      {
+        "baseline": 337996,
+        "call": 46,
+        "candidate": 337996,
+        "delta": 0,
+        "method": "hub.audit.status"
+      },
+      {
+        "baseline": 110731,
+        "call": 47,
+        "candidate": 110731,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 140579,
+        "call": 48,
+        "candidate": 140579,
+        "delta": 0,
+        "method": "wallet.send"
+      },
+      {
+        "baseline": 154019,
+        "call": 49,
+        "candidate": 154019,
+        "delta": 0,
+        "method": "wallet.send"
+      }
+    ],
+    "unit": "receipt charged_shells (raw; not FUEL)"
+  },
+  "findings": [],
+  "fuel": {
+    "baseline": 54987226,
+    "candidate": 55069216,
+    "invocations": [
+      {
+        "baseline": 21772,
+        "candidate": 21772,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 1
+      },
+      {
+        "baseline": 21370,
+        "candidate": 21370,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 2
+      },
+      {
+        "baseline": 21287,
+        "candidate": 21287,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 3
+      },
+      {
+        "baseline": 21287,
+        "candidate": 21287,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 4
+      },
+      {
+        "baseline": 558512,
+        "candidate": 558512,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 5
+      },
+      {
+        "baseline": 35089,
+        "candidate": 35089,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 6
+      },
+      {
+        "baseline": 34061,
+        "candidate": 34061,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 7
+      },
+      {
+        "baseline": 34061,
+        "candidate": 34061,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 8
+      },
+      {
+        "baseline": 360673,
+        "candidate": 360673,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 9
+      },
+      {
+        "baseline": 1465450,
+        "candidate": 1465450,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 10
+      },
+      {
+        "baseline": 29547,
+        "candidate": 29547,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 11
+      },
+      {
+        "baseline": 34615,
+        "candidate": 34615,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 12
+      },
+      {
+        "baseline": 1476252,
+        "candidate": 1476252,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 13
+      },
+      {
+        "baseline": 29547,
+        "candidate": 29547,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 14
+      },
+      {
+        "baseline": 34615,
+        "candidate": 34615,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 15
+      },
+      {
+        "baseline": 1478265,
+        "candidate": 1478265,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 16
+      },
+      {
+        "baseline": 29547,
+        "candidate": 29547,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 17
+      },
+      {
+        "baseline": 34615,
+        "candidate": 34615,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 18
+      },
+      {
+        "baseline": 1479207,
+        "candidate": 1479207,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 19
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 20
+      },
+      {
+        "baseline": 220171,
+        "candidate": 220171,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 21
+      },
+      {
+        "baseline": 39190,
+        "candidate": 39190,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 22
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 23
+      },
+      {
+        "baseline": 496457,
+        "candidate": 496457,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 24
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 25
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 26
+      },
+      {
+        "baseline": 220666,
+        "candidate": 220666,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 27
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 28
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 29
+      },
+      {
+        "baseline": 220666,
+        "candidate": 220666,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 30
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 31
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 32
+      },
+      {
+        "baseline": 221603,
+        "candidate": 221603,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 33
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 34
+      },
+      {
+        "baseline": 29931,
+        "candidate": 29931,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 35
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 36
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 37
+      },
+      {
+        "baseline": 24490,
+        "candidate": 24490,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 38
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 39
+      },
+      {
+        "baseline": 484391,
+        "candidate": 484391,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 40
+      },
+      {
+        "baseline": 29931,
+        "candidate": 29931,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 41
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 42
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 43
+      },
+      {
+        "baseline": 42858,
+        "candidate": 42858,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 44
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 45
+      },
+      {
+        "baseline": 488286,
+        "candidate": 488286,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 46
+      },
+      {
+        "baseline": 1513891,
+        "candidate": 1513891,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 47
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 48
+      },
+      {
+        "baseline": 223391,
+        "candidate": 223391,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 49
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 50
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 51
+      },
+      {
+        "baseline": 456542,
+        "candidate": 456542,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 52
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 53
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 54
+      },
+      {
+        "baseline": 224653,
+        "candidate": 224653,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 55
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 56
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 57
+      },
+      {
+        "baseline": 223042,
+        "candidate": 223042,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 58
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 59
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 60
+      },
+      {
+        "baseline": 228058,
+        "candidate": 228058,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 61
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 62
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 63
+      },
+      {
+        "baseline": 228238,
+        "candidate": 228238,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 64
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 65
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 66
+      },
+      {
+        "baseline": 464297,
+        "candidate": 464297,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 67
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 68
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 69
+      },
+      {
+        "baseline": 223050,
+        "candidate": 223050,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 70
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 71
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 72
+      },
+      {
+        "baseline": 455788,
+        "candidate": 455788,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 73
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 74
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 75
+      },
+      {
+        "baseline": 219882,
+        "candidate": 219882,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 76
+      },
+      {
+        "baseline": 39190,
+        "candidate": 39190,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 77
+      },
+      {
+        "baseline": 28421,
+        "candidate": 28421,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 78
+      },
+      {
+        "baseline": 223324,
+        "candidate": 223324,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 79
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 80
+      },
+      {
+        "baseline": 28661,
+        "candidate": 28661,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 81
+      },
+      {
+        "baseline": 456983,
+        "candidate": 456983,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 82
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 83
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 84
+      },
+      {
+        "baseline": 463415,
+        "candidate": 463415,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 85
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 86
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 87
+      },
+      {
+        "baseline": 455788,
+        "candidate": 455788,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 88
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 89
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 90
+      },
+      {
+        "baseline": 496477,
+        "candidate": 496477,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 91
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 92
+      },
+      {
+        "baseline": 29931,
+        "candidate": 29931,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 93
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 94
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 95
+      },
+      {
+        "baseline": 42858,
+        "candidate": 42858,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 96
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 97
+      },
+      {
+        "baseline": 488286,
+        "candidate": 488286,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 98
+      },
+      {
+        "baseline": 1513890,
+        "candidate": 1513890,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 99
+      },
+      {
+        "baseline": 28421,
+        "candidate": 28421,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 100
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 101
+      },
+      {
+        "baseline": 1472895,
+        "candidate": 1513890,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 40995,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 105
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 107
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 108
+      },
+      {
+        "baseline": 42858,
+        "candidate": 42858,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 109
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 110
+      },
+      {
+        "baseline": 27608,
+        "candidate": 27608,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 113
+      },
+      {
+        "baseline": 452264,
+        "candidate": 452264,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 114
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 115
+      },
+      {
+        "baseline": 29581,
+        "candidate": 29581,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 116
+      },
+      {
+        "baseline": 29581,
+        "candidate": 29581,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 117
+      },
+      {
+        "baseline": 29581,
+        "candidate": 29581,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 118
+      },
+      {
+        "baseline": 1469444,
+        "candidate": 1469444,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 119
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 120
+      },
+      {
+        "baseline": 456542,
+        "candidate": 456542,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 121
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 122
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 123
+      },
+      {
+        "baseline": 463913,
+        "candidate": 463913,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 124
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 125
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 126
+      },
+      {
+        "baseline": 457908,
+        "candidate": 457908,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 127
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 128
+      },
+      {
+        "baseline": 21772,
+        "candidate": 21772,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 129
+      },
+      {
+        "baseline": 21370,
+        "candidate": 21370,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 130
+      },
+      {
+        "baseline": 21287,
+        "candidate": 21287,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 131
+      },
+      {
+        "baseline": 21287,
+        "candidate": 21287,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 132
+      },
+      {
+        "baseline": 558512,
+        "candidate": 558512,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 133
+      },
+      {
+        "baseline": 35089,
+        "candidate": 35089,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 134
+      },
+      {
+        "baseline": 34061,
+        "candidate": 34061,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 135
+      },
+      {
+        "baseline": 34061,
+        "candidate": 34061,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 136
+      },
+      {
+        "baseline": 360673,
+        "candidate": 360673,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "init",
+        "input_bytes_equal": false,
+        "invocation": 137
+      },
+      {
+        "baseline": 1465450,
+        "candidate": 1465450,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 138
+      },
+      {
+        "baseline": 29547,
+        "candidate": 29547,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 139
+      },
+      {
+        "baseline": 34615,
+        "candidate": 34615,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 140
+      },
+      {
+        "baseline": 1476252,
+        "candidate": 1476252,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 141
+      },
+      {
+        "baseline": 29547,
+        "candidate": 29547,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 142
+      },
+      {
+        "baseline": 34615,
+        "candidate": 34615,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 143
+      },
+      {
+        "baseline": 1478265,
+        "candidate": 1478265,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 144
+      },
+      {
+        "baseline": 29547,
+        "candidate": 29547,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 145
+      },
+      {
+        "baseline": 34615,
+        "candidate": 34615,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 146
+      },
+      {
+        "baseline": 1479207,
+        "candidate": 1479207,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 147
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 148
+      },
+      {
+        "baseline": 220171,
+        "candidate": 220171,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 149
+      },
+      {
+        "baseline": 39190,
+        "candidate": 39190,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 150
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 151
+      },
+      {
+        "baseline": 496457,
+        "candidate": 496457,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 152
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 153
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 154
+      },
+      {
+        "baseline": 220666,
+        "candidate": 220666,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 155
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 156
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 157
+      },
+      {
+        "baseline": 220666,
+        "candidate": 220666,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 158
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 159
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 160
+      },
+      {
+        "baseline": 221603,
+        "candidate": 221603,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 161
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 162
+      },
+      {
+        "baseline": 29931,
+        "candidate": 29931,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 163
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 164
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 165
+      },
+      {
+        "baseline": 24490,
+        "candidate": 24490,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 166
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 167
+      },
+      {
+        "baseline": 484391,
+        "candidate": 484391,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 168
+      },
+      {
+        "baseline": 29931,
+        "candidate": 29931,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 169
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 170
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 171
+      },
+      {
+        "baseline": 42858,
+        "candidate": 42858,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 172
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 173
+      },
+      {
+        "baseline": 488286,
+        "candidate": 488286,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 174
+      },
+      {
+        "baseline": 1513891,
+        "candidate": 1513891,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 175
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 176
+      },
+      {
+        "baseline": 223391,
+        "candidate": 223391,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 177
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 178
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 179
+      },
+      {
+        "baseline": 456542,
+        "candidate": 456542,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 180
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 181
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 182
+      },
+      {
+        "baseline": 224653,
+        "candidate": 224653,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 183
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 184
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 185
+      },
+      {
+        "baseline": 223042,
+        "candidate": 223042,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 186
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 187
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 188
+      },
+      {
+        "baseline": 228058,
+        "candidate": 228058,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 189
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 190
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 191
+      },
+      {
+        "baseline": 228238,
+        "candidate": 228238,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 192
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 193
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 194
+      },
+      {
+        "baseline": 464297,
+        "candidate": 464297,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 195
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 196
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 197
+      },
+      {
+        "baseline": 223050,
+        "candidate": 223050,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 198
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 199
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 200
+      },
+      {
+        "baseline": 455788,
+        "candidate": 455788,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 201
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 202
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 203
+      },
+      {
+        "baseline": 219882,
+        "candidate": 219882,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 204
+      },
+      {
+        "baseline": 39190,
+        "candidate": 39190,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 205
+      },
+      {
+        "baseline": 28421,
+        "candidate": 28421,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 206
+      },
+      {
+        "baseline": 223324,
+        "candidate": 223324,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 207
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 208
+      },
+      {
+        "baseline": 28661,
+        "candidate": 28661,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 209
+      },
+      {
+        "baseline": 456983,
+        "candidate": 456983,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 210
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 211
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 212
+      },
+      {
+        "baseline": 463415,
+        "candidate": 463415,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 213
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 214
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 215
+      },
+      {
+        "baseline": 455788,
+        "candidate": 455788,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 216
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 217
+      },
+      {
+        "baseline": 29517,
+        "candidate": 29517,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 218
+      },
+      {
+        "baseline": 496477,
+        "candidate": 496477,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 219
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 220
+      },
+      {
+        "baseline": 29931,
+        "candidate": 29931,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 221
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 222
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 223
+      },
+      {
+        "baseline": 42858,
+        "candidate": 42858,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 224
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 225
+      },
+      {
+        "baseline": 488286,
+        "candidate": 488286,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 226
+      },
+      {
+        "baseline": 1513890,
+        "candidate": 1513890,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 227
+      },
+      {
+        "baseline": 28421,
+        "candidate": 28421,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 228
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 229
+      },
+      {
+        "baseline": 1472895,
+        "candidate": 1513890,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 40995,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 233
+      },
+      {
+        "baseline": 28338,
+        "candidate": 28338,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 235
+      },
+      {
+        "baseline": 473190,
+        "candidate": 473190,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 236
+      },
+      {
+        "baseline": 42858,
+        "candidate": 42858,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 237
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 238
+      },
+      {
+        "baseline": 27608,
+        "candidate": 27608,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 241
+      },
+      {
+        "baseline": 452264,
+        "candidate": 452264,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 242
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 243
+      },
+      {
+        "baseline": 29581,
+        "candidate": 29581,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 244
+      },
+      {
+        "baseline": 29581,
+        "candidate": 29581,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 245
+      },
+      {
+        "baseline": 29581,
+        "candidate": 29581,
+        "code_hash": "5d43672f554e45b302ca8c9f1dcc87fb69163bc9e5293ec91030a9a7d6c7198e",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 246
+      },
+      {
+        "baseline": 1469444,
+        "candidate": 1469444,
+        "code_hash": "1922c4fd0ace75c81894edb3a4feabb2cc0015d266c8bf51e47958f6c3c7c1ad",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 247
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 248
+      },
+      {
+        "baseline": 456542,
+        "candidate": 456542,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 249
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 250
+      },
+      {
+        "baseline": 28578,
+        "candidate": 28578,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 251
+      },
+      {
+        "baseline": 463913,
+        "candidate": 463913,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 252
+      },
+      {
+        "baseline": 38603,
+        "candidate": 38603,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 253
+      },
+      {
+        "baseline": 28491,
+        "candidate": 28491,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 254
+      },
+      {
+        "baseline": 457908,
+        "candidate": 457908,
+        "code_hash": "6cf6c073d12eec27fd4dfa5b8d9448dde65529bf17e95caf0772d224b326bf8a",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 255
+      },
+      {
+        "baseline": 38686,
+        "candidate": 38686,
+        "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+        "delta": 0,
+        "entrypoint": "process_message",
+        "input_bytes_equal": false,
+        "invocation": 256
+      }
+    ],
+    "observed_per_run": 256,
+    "unit": "stand execution FUEL, including replay when captured"
+  },
+  "fuel_reason": null,
+  "project": "revenue",
+  "schema": 1,
+  "source": "381307d73cb83d7586c11563199ba57f2cbbd573",
+  "verdict": "PASS",
+  "wasm": {
+    "audit": {
+      "baseline": 49139,
+      "candidate": 49139,
+      "delta": 0,
+      "hash_changed": false
+    },
+    "receiver": {
+      "baseline": 41161,
+      "candidate": 41161,
+      "delta": 0,
+      "hash_changed": false
+    },
+    "vault": {
+      "baseline": 61638,
+      "candidate": 61638,
+      "delta": 0,
+      "hash_changed": false
+    }
+  }
+}

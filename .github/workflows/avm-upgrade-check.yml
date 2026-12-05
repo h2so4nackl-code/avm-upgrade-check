@@ -1,0 +1,65 @@
+name: AVM Upgrade Check
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [revenue, vesting]
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchain and fixture dependency
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+          python3 -m venv "$RUNNER_TEMP/avm-python"
+          "$RUNNER_TEMP/avm-python/bin/pip" install --only-binary=:all: blake3==1.0.11
+      - name: Test comparator
+        run: python3 -m unittest discover -s tests -v
+      - name: Test baseline
+        continue-on-error: true
+        run: |
+          export PATH="$RUNNER_TEMP/avm-python/bin:$PATH"
+          python upgrade_check.py run --project "$PROJECT" --sdk 0.6.7 --out "$RUNNER_TEMP/base"
+      - name: Test candidate
+        continue-on-error: true
+        run: |
+          export PATH="$RUNNER_TEMP/avm-python/bin:$PATH"
+          python upgrade_check.py run --project "$PROJECT" --sdk 0.6.8 --out "$RUNNER_TEMP/candidate"
+      - name: Compare and publish job summary
+        run: |
+          rc=0
+          python3 upgrade_check.py compare "$RUNNER_TEMP/base/run.json" "$RUNNER_TEMP/candidate/run.json" \
+            --out "$RUNNER_TEMP/compare" || rc=$?
+          if [[ -f "$RUNNER_TEMP/compare/comparison.md" ]]; then
+            cat "$RUNNER_TEMP/compare/comparison.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: avm-upgrade-${{ matrix.project }}
+          path: |
+            ${{ runner.temp }}/compare/
+            ${{ runner.temp }}/base/run.json
+            ${{ runner.temp }}/base/setup.log
+            ${{ runner.temp }}/base/suite.log
+            ${{ runner.temp }}/base/fuel.log
+            ${{ runner.temp }}/base/evidence/*.json
+            ${{ runner.temp }}/base/evidence/*.log
+            ${{ runner.temp }}/candidate/run.json
+            ${{ runner.temp }}/candidate/setup.log
+            ${{ runner.temp }}/candidate/suite.log
+            ${{ runner.temp }}/candidate/fuel.log
+            ${{ runner.temp }}/candidate/evidence/*.json
+            ${{ runner.temp }}/candidate/evidence/*.log
