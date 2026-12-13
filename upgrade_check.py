@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+VERSION = "1.21.0"
+MAX_JSON = 16 * 1024 * 1024
 SDK = {
     "0.6.7": ("avm-dev-9771f1638e96-sdk-6adc85f1ff37",
               "3b48dba2e9be22ec2072dc75a26b289724e6facf2f11ea7513e9e89ec23372eb"),
@@ -32,7 +34,22 @@ def write_json(path, data):
 
 
 def read_json(path):
-    return json.loads(path.read_text())
+    if not path.is_file():
+        raise ValueError("JSON input must be a regular file")
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_JSON + 1)
+    if len(raw) > MAX_JSON:
+        raise ValueError("JSON input exceeds 16 MiB")
+    def unique(items):
+        obj = {}
+        for key, value in items:
+            if key in obj:
+                raise ValueError("duplicate JSON field")
+            obj[key] = value
+        return obj
+    def reject_constant(_):
+        raise ValueError("nonfinite JSON value")
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
 
 
 def sha(path):
@@ -92,6 +109,10 @@ def evidence(project, src, dest, journey_path=None):
         if data != dict(bytes=params["optimized_bytes"], sha256=params["optimized_sha256"]):
             raise ValueError(f"{name}: optimized WASM differs from build report")
         artifacts[name] = data
+    return {"wasm": artifacts, **journey_evidence(project, journey)}
+
+
+def journey_evidence(project, journey):
     # Match the entire call schedule before comparing individual receipt charges.
     # Wallet calls can trigger internal messages; a receipt is not a FUEL counter.
     calls = []
@@ -113,7 +134,7 @@ def evidence(project, src, dest, journey_path=None):
     totals = {k: uint(accounting[k]) for k in keys}
     if not calls:
         raise ValueError("empty call journal")
-    return {"wasm": artifacts, "accounting": totals, "calls": calls}
+    return {"accounting": totals, "calls": calls}
 
 
 def fuel_rows(trace):
@@ -137,7 +158,7 @@ def fuel_rows(trace):
     return observed
 
 
-def collect_fuel(src, sdk, out):
+def collect_fuel(src, sdk, out, baseline):
     with tempfile.TemporaryDirectory(prefix="fuel-", dir=out) as name:
         work = Path(name)
         trace = work / "stand.tsv"
@@ -145,8 +166,14 @@ def collect_fuel(src, sdk, out):
         rc = command(["python3", "scripts/e2e.py", "--sdk", str(sdk), "--output", str(journey)],
                      src, out / "fuel.log",
                      {"AVM_COMBINED_EXECUTION_PATH": str(trace), "TMPDIR": name})
-        if rc or read_json(journey)["status"] != "PASS":
+        if rc:
             raise ValueError("instrumented local journey did not pass; see fuel.log")
+        instrumented = read_json(journey)
+        if instrumented["status"] != "PASS":
+            raise ValueError("instrumented local journey did not pass; see fuel.log")
+        measured = journey_evidence(baseline["project"], instrumented)
+        if measured["accounting"] != baseline["accounting"] or schedule(measured) != schedule(baseline):
+            raise ValueError("instrumented journey changed accounting or ordered call outcomes")
         return fuel_rows(trace)
 
 
@@ -196,7 +223,7 @@ def run(project, version, out):
         else:
             report.update(evidence(project, src, dest), status="passed")
             try:
-                report["fuel"] = collect_fuel(src, sdk, out)
+                report["fuel"] = collect_fuel(src, sdk, out, report)
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as err:
                 report.update(fuel=None, fuel_reason=str(err))
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyError, TypeError) as err:
@@ -204,6 +231,11 @@ def run(project, version, out):
     write_json(out / "run.json", report)
     print(f"{project} SDK {version}: {report['status']}")
     return {"passed": 0, "failed": 1, "inconclusive": 2}[report["status"]]
+
+
+def schedule(run):
+    return [{key: call[key] for key in ("method", "exit_code", "status", "status_code")}
+            for call in run["calls"]]
 
 
 def compare(base, candidate, max_wasm_growth):
@@ -252,8 +284,6 @@ def compare(base, candidate, max_wasm_growth):
     report["accounting"] = {"baseline": base["accounting"], "candidate": candidate["accounting"]}
     if base["accounting"] != candidate["accounting"]:
         fail("Scenario accounting totals changed.")
-    schedule = lambda r: [{k: call[k] for k in ("method", "exit_code", "status", "status_code")}
-                          for call in r["calls"]]
     if not base["calls"] or schedule(base) != schedule(candidate):
         fail("Local call schedule or outcome changed; charges are not comparable.")
         return report
@@ -285,8 +315,9 @@ def compare(base, candidate, max_wasm_growth):
                     continue
                 a, b = uint(old["fuel_used"]), uint(new["fuel_used"])
                 identical = None
-                if old.get("input_sha256") and new.get("input_sha256"):
-                    identical = old["input_sha256"] == new["input_sha256"]
+                hashes = (old.get("input_sha256"), new.get("input_sha256"))
+                if all(isinstance(h, str) and re.fullmatch(r"[a-f0-9]{64}", h) for h in hashes):
+                    identical = hashes[0] == hashes[1]
                 invocations.append({"invocation": index, "code_hash": old["code_hash"],
                                     "entrypoint": old["entrypoint"], "input_bytes_equal": identical,
                                     "baseline": a, "candidate": b, "delta": b - a})
@@ -304,6 +335,43 @@ def compare(base, candidate, max_wasm_growth):
         report["fuel_reason"] = base.get("fuel_reason") or candidate.get("fuel_reason") or report["fuel_reason"]
 
     return report
+
+
+def apply_metric_budgets(result, max_fuel_growth=None, max_charge_growth=None):
+    """Apply strict, optional gates to a comparison without hiding behavioral failures."""
+    if max_fuel_growth is None and max_charge_growth is None:
+        return result
+    limits = {}
+    if max_fuel_growth is not None:
+        fuel = result.get("fuel")
+        rows = fuel["invocations"] if fuel else []
+        eligible = [row for row in rows if row["input_bytes_equal"] is True]
+        limits["fuel"] = (max_fuel_growth, eligible, fuel["observed_per_run"] if fuel else None,
+                          "invocation", "paired byte-identical executions")
+    if max_charge_growth is not None:
+        charges = result.get("charges")
+        limits["charged_shells"] = (max_charge_growth, charges["samples"] if charges else [],
+                                    charges["calls"] if charges else None, "call", "receipts for all ordered calls")
+    checks = {}
+    for kind, (limit, rows, expected, index, coverage) in limits.items():
+        check = {"maximum_growth": uint(limit), "eligible": len(rows), "observed_per_run": expected,
+                 "coverage_rule": coverage}
+        if not rows or len(rows) != expected:
+            check.update(verdict="INCONCLUSIVE", violations=[])
+            result["findings"].append(f"{kind} budget inconclusive: need {coverage}.")
+        else:
+            failures = [{index: row[index], "delta": row["delta"]} for row in rows if row["delta"] > limit]
+            check.update(verdict="FAIL" if failures else "PASS", violations=failures)
+            if failures:
+                result["findings"].append(f"{kind} budget exceeded at {len(failures)} positions.")
+        checks[kind] = check
+    result["metric_budgets"] = checks
+    statuses = {check["verdict"] for check in checks.values()}
+    if result["verdict"] == "FAIL" or "FAIL" in statuses:
+        result["verdict"] = "FAIL"
+    elif "INCONCLUSIVE" in statuses:
+        result["verdict"] = "INCONCLUSIVE"
+    return result
 
 
 def markdown(r):
@@ -346,6 +414,9 @@ def markdown(r):
                      f"{x['delta']:+d} FUEL ({note}).")
     else:
         s.append(f"FUEL: unavailable. {safe(r['fuel_reason'])}")
+    for metric, budget in r.get("metric_budgets", {}).items():
+        s.append(f"Budget ({metric}): {budget['verdict']}; maximum increase "
+                 f"{budget['maximum_growth']} per position, {budget['eligible']} eligible positions.")
     s.append("")
     s.extend(f"- {safe(finding)}" for finding in r["findings"])
     return "\n".join(s) + "\n"
@@ -353,6 +424,7 @@ def markdown(r):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=VERSION)
     cmd = parser.add_subparsers(dest="command", required=True)
     runner = cmd.add_parser("run")
     runner.add_argument("--project", choices=PROJECTS, required=True)
@@ -365,6 +437,8 @@ def main():
     report.add_argument("candidate", type=Path)
     report.add_argument("--out", type=Path, required=True)
     report.add_argument("--max-wasm-growth", type=int)
+    report.add_argument("--max-fuel-growth", type=int, help="FUEL increase per byte-identical invocation")
+    report.add_argument("--max-charge-growth", type=int, help="raw charged_shells increase per call")
     args = parser.parse_args()
     if args.command == "run":
         return run(args.project, args.sdk, args.out.resolve())
@@ -376,7 +450,7 @@ def main():
         if r["wasm"] != evidence(r["project"], out / "src", out / "evidence")["wasm"]:
             parser.error("WASM artifacts changed after the original run")
         try:
-            r["fuel"] = collect_fuel(out / "src", out / "avm-sdk-linux-x86_64", out)
+            r["fuel"] = collect_fuel(out / "src", out / "avm-sdk-linux-x86_64", out, r)
             r.pop("fuel_reason", None)
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as err:
             r.update(fuel=None, fuel_reason=str(err))
@@ -387,13 +461,17 @@ def main():
     if args.max_wasm_growth is not None and args.max_wasm_growth < 0:
         parser.error("--max-wasm-growth must not be negative")
     try:
+        for limit in (args.max_fuel_growth, args.max_charge_growth):
+            if limit is not None:
+                uint(limit)
         result = compare(read_json(args.baseline), read_json(args.candidate), args.max_wasm_growth)
+        apply_metric_budgets(result, args.max_fuel_growth, args.max_charge_growth)
         args.out.mkdir(exist_ok=True, parents=True)
         write_json(args.out / "comparison.json", result)
         (args.out / "comparison.md").write_text(markdown(result))
         print(markdown(result), end="")
         return {"PASS": 0, "FAIL": 1, "INCONCLUSIVE": 2}[result["verdict"]]
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
         print(f"Cannot compare: {exc}", file=sys.stderr)
         return 2
 

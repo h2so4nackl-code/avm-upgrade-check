@@ -1,4 +1,4 @@
-# AVM Upgrade Check v0.1.0
+# AVM Upgrade Check v1.21.0
 
 Before deploying an AVM update, run the **same project source and synthetic local
 stand journey** against two pinned AVM runtime bundles and compare the results.
@@ -39,6 +39,27 @@ candidate failure. Optional `--max-wasm-growth N` makes growth of a single
 optimized artifact by more than N bytes a failure. Without it, size and hash
 changes are informational.
 
+## Optional strict budgets
+
+Add these options to an offline `compare` command when you want missing
+measurement coverage to block a pass:
+
+- `--max-fuel-growth N` permits at most N **FUEL** more per invocation. It
+  requires every captured position to match the code, execution shape and
+  recorded SHA-256 of the input bytes. A partial overlap or missing input
+  hash is **INCONCLUSIVE**, not a pass and not a regression. The baseline
+  and candidate must still have equivalent ordered fixture call outcomes.
+- `--max-charge-growth N` permits at most N **raw charged_shells** more per
+  call. It requires a receipt charge for every compared call on both
+  sides. This is a separate metric, not FUEL or a mainnet fee estimate.
+
+Thresholds are exact nonnegative integers. Improvements at other
+positions do not offset a breach. A behavioral failure is not masked by
+an inconclusive budget. These gates compare recorded local fixture data,
+not production admission or the provenance of a saved report. The bundled
+pilot runs use different synthetic input bytes at some positions, so they
+are useful behavioral comparisons but do not pass the strict FUEL gate.
+
 ## What the report means
 
 - **PASS (0):** both local suites passed; compared accounting and call
@@ -65,7 +86,8 @@ charges and **is not execution FUEL**. See the [AVM fee model](https://github.co
 For FUEL, the tool reruns the successful synthetic journey with the bundled
 stand's `AVM_COMBINED_EXECUTION_PATH`, the same mechanism the SDK
 [uses for its own FUEL probes](https://github.com/gosh-sh/avm-sdk/blob/072352bac1c682505625d60ed6b92ce6618db63c/scripts/tests/input_fuel.py).
-After verifying the same ordered execution outcomes, it compares exact stand
+The instrumented rerun must preserve accounting totals and the original ordered
+call outcomes before its trace is accepted. The comparator uses exact stand
 counters only at positions where the code hash, entrypoint, input size, status,
 budget and output cap match. The report shows how many observations were paired. This pairs structurally
 matching fixture invocations, not byte-identical input: synthetic identities,
@@ -80,7 +102,7 @@ The tool does not qualify network deployment, on-chain fees, or migration of
 funded contracts.
 
 Source and version pins are in `upgrade_check.py`. The two-project fixture is
-intentionally fixed in v0.1.0, so that comparison behavior stays reproducible.
+intentionally fixed, so that comparison behavior stays reproducible.
 To adopt it for a new project, define that project's immutable source, an
 adapter for its existing checks, and its accounting/call fixtures before adding
 it to the matrix.
