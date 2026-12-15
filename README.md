@@ -1,4 +1,4 @@
-# AVM Upgrade Check v1.21.0
+# AVM Upgrade Check v3.0.0
 
 Before deploying an AVM update, run the **same project source and synthetic local
 stand journey** against two pinned AVM runtime bundles and compare the results.
@@ -106,3 +106,19 @@ intentionally fixed, so that comparison behavior stays reproducible.
 To adopt it for a new project, define that project's immutable source, an
 adapter for its existing checks, and its accounting/call fixtures before adding
 it to the matrix.
+
+## Gate both pinned projects together offline
+
+For an offline demonstration with the included historical runs, use
+`python3 upgrade_check.py compare-pilot --demo --out pilot-demo`.
+For fresh saved evidence, use
+`python3 upgrade_check.py compare-pilot --runs runs --out pilot-review`.
+The latter expects all four `<project>-<sdk>/run.json` files from the
+commands above; each input must match its project and SDK slot.
+Use a new output directory. Review `pilot.md` and `pilot.json`, which
+preserve both project results and any optional strict budgets.
+
+Exit 0 requires both projects to pass. Exit 1 indicates at least one
+failing comparison even if the other project has incomplete evidence.
+Exit 2 indicates no measured failure but at least one inconclusive project
+(or invalid invocation). The reports are local, unauthenticated evidence.

@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "1.21.0"
+VERSION = "3.0.0"
 MAX_JSON = 16 * 1024 * 1024
 SDK = {
     "0.6.7": ("avm-dev-9771f1638e96-sdk-6adc85f1ff37",
@@ -422,6 +422,49 @@ def markdown(r):
     return "\n".join(s) + "\n"
 
 
+def compare_pilot(root, output, demo, wasm, fuel, charges):
+    """Gate the entire pinned two-project pilot, even when some evidence is missing."""
+    # Guard the complete input/output layout before writing; never overwrite evidence.
+    root, output = root.resolve(strict=True), output.resolve()
+    if not root.is_dir():
+        raise ValueError("pilot input must be a directory")
+    results = {}
+    for project in sorted(PROJECTS):
+        try:
+            runs = []
+            for sdk in SDK:
+                stem = f"{project}-{sdk}"
+                path = (root / (f"{stem}.json" if demo else f"{stem}/run.json")).resolve(strict=True)
+                if not path.is_relative_to(root):
+                    raise ValueError("run input must stay within the pilot directory")
+                run_data = read_json(path)
+                if run_data["project"] != project or run_data["sdk_version"] != sdk:
+                    raise ValueError("run does not match the pinned project and SDK slot")
+                runs.append(run_data)
+            result = compare(*runs, wasm)
+            apply_metric_budgets(result, fuel, charges)
+        except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
+            detail = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+            result = {"project": project, "verdict": "INCONCLUSIVE", "findings": [detail[:500]]}
+        results[project] = result
+    verdicts = {r["verdict"] for r in results.values()}
+    verdict = "FAIL" if "FAIL" in verdicts else "INCONCLUSIVE" if "INCONCLUSIVE" in verdicts else "PASS"
+    summary = {"format": "avm-upgrade-check/pilot-comparison-v1", "verdict": verdict,
+               "scope": "saved local stand evidence only; provenance and network readiness are not verified",
+               "demo": demo, "baseline_sdk": "0.6.7", "candidate_sdk": "0.6.8",
+               "budgets": {"max_wasm_growth": wasm, "max_fuel_growth": fuel, "max_charge_growth": charges},
+               "projects": results}
+    output.mkdir()
+    lines = [f"# AVM pinned pilot: {verdict}", "", summary["scope"], ""]
+    for project, result in results.items():
+        lines.append(markdown(result) if "wasm" in result else
+                     f"### {project}: INCONCLUSIVE (run missing, invalid, or in the wrong slot)\n")
+    (output / "pilot.md").write_text("\n".join(lines))
+    write_json(output / "pilot.json", summary)
+    print(f"AVM pinned pilot: {verdict}")
+    return {"PASS": 0, "FAIL": 1, "INCONCLUSIVE": 2}[verdict]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=VERSION)
@@ -435,10 +478,15 @@ def main():
     report = cmd.add_parser("compare")
     report.add_argument("baseline", type=Path)
     report.add_argument("candidate", type=Path)
-    report.add_argument("--out", type=Path, required=True)
-    report.add_argument("--max-wasm-growth", type=int)
-    report.add_argument("--max-fuel-growth", type=int, help="FUEL increase per byte-identical invocation")
-    report.add_argument("--max-charge-growth", type=int, help="raw charged_shells increase per call")
+    pilot = cmd.add_parser("compare-pilot", help="Compare both pinned projects offline with one verdict.")
+    source = pilot.add_mutually_exclusive_group(required=True)
+    source.add_argument("--runs", type=Path, help="directory with the four project-SDK/run.json inputs")
+    source.add_argument("--demo", action="store_true", help="use bundled historical pilot evidence")
+    for mode in (report, pilot):
+        mode.add_argument("--out", type=Path, required=True)
+        mode.add_argument("--max-wasm-growth", type=int)
+        mode.add_argument("--max-fuel-growth", type=int, help="FUEL increase per byte-identical invocation")
+        mode.add_argument("--max-charge-growth", type=int, help="raw charged_shells increase per call")
     args = parser.parse_args()
     if args.command == "run":
         return run(args.project, args.sdk, args.out.resolve())
@@ -464,6 +512,10 @@ def main():
         for limit in (args.max_fuel_growth, args.max_charge_growth):
             if limit is not None:
                 uint(limit)
+        if args.command == "compare-pilot":
+            root = Path(__file__).resolve().parent / "pilot-results" if args.demo else args.runs
+            return compare_pilot(root, args.out, args.demo, args.max_wasm_growth,
+                                 args.max_fuel_growth, args.max_charge_growth)
         result = compare(read_json(args.baseline), read_json(args.candidate), args.max_wasm_growth)
         apply_metric_budgets(result, args.max_fuel_growth, args.max_charge_growth)
         args.out.mkdir(exist_ok=True, parents=True)
