@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -39,6 +40,11 @@ class PilotCLI(unittest.TestCase):
         self.assertEqual(report["verdict"], "PASS")
         self.assertEqual(set(report["projects"]), {"revenue", "vesting"})
         self.assertIn("provenance", report["scope"])
+        expected = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in (ROOT / "pilot-results").glob("*.json")
+                    if p.stem in {"revenue-0.6.7", "revenue-0.6.8", "vesting-0.6.7", "vesting-0.6.8"}}
+        self.assertEqual(len(expected), 4)
+        self.assertEqual(report["run_input_sha256"], expected)
 
     def test_strict_budget_demo_does_not_pass_without_exact_coverage(self):
         self.assertEqual(self.cli("--demo", "--max-fuel-growth", "0")[0], 2)

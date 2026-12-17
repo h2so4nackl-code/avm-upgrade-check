@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "3.0.0"
+VERSION = "5.0.0"
 MAX_JSON = 16 * 1024 * 1024
 SDK = {
     "0.6.7": ("avm-dev-9771f1638e96-sdk-6adc85f1ff37",
@@ -33,7 +33,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
-def read_json(path):
+def read_json(path, *, include_digest=False):
     if not path.is_file():
         raise ValueError("JSON input must be a regular file")
     with path.open("rb") as stream:
@@ -49,7 +49,8 @@ def read_json(path):
         return obj
     def reject_constant(_):
         raise ValueError("nonfinite JSON value")
-    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
+    document = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
+    return (document, hashlib.sha256(raw).hexdigest()) if include_digest else document
 
 
 def sha(path):
@@ -428,7 +429,7 @@ def compare_pilot(root, output, demo, wasm, fuel, charges):
     root, output = root.resolve(strict=True), output.resolve()
     if not root.is_dir():
         raise ValueError("pilot input must be a directory")
-    results = {}
+    results, input_hashes = {}, {}
     for project in sorted(PROJECTS):
         try:
             runs = []
@@ -437,10 +438,11 @@ def compare_pilot(root, output, demo, wasm, fuel, charges):
                 path = (root / (f"{stem}.json" if demo else f"{stem}/run.json")).resolve(strict=True)
                 if not path.is_relative_to(root):
                     raise ValueError("run input must stay within the pilot directory")
-                run_data = read_json(path)
+                run_data, digest = read_json(path, include_digest=True)
                 if run_data["project"] != project or run_data["sdk_version"] != sdk:
                     raise ValueError("run does not match the pinned project and SDK slot")
                 runs.append(run_data)
+                input_hashes[stem] = digest
             result = compare(*runs, wasm)
             apply_metric_budgets(result, fuel, charges)
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
@@ -453,7 +455,7 @@ def compare_pilot(root, output, demo, wasm, fuel, charges):
                "scope": "saved local stand evidence only; provenance and network readiness are not verified",
                "demo": demo, "baseline_sdk": "0.6.7", "candidate_sdk": "0.6.8",
                "budgets": {"max_wasm_growth": wasm, "max_fuel_growth": fuel, "max_charge_growth": charges},
-               "projects": results}
+               "run_input_sha256": input_hashes, "projects": results}
     output.mkdir()
     lines = [f"# AVM pinned pilot: {verdict}", "", summary["scope"], ""]
     for project, result in results.items():

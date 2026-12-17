@@ -1,4 +1,4 @@
-# AVM Upgrade Check v3.0.0
+# AVM Upgrade Check v5.0.0
 
 Before deploying an AVM update, run the **same project source and synthetic local
 stand journey** against two pinned AVM runtime bundles and compare the results.
@@ -122,3 +122,7 @@ Exit 0 requires both projects to pass. Exit 1 indicates at least one
 failing comparison even if the other project has incomplete evidence.
 Exit 2 indicates no measured failure but at least one inconclusive project
 (or invalid invocation). The reports are local, unauthenticated evidence.
+
+### Offline review safeguards
+
+The pilot JSON includes run_input_sha256 for each parsed, slot-matching run. These hashes cover the exact input bytes, including whitespace, and do not authenticate the evidence.
